@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedRoute | Emergency Coordination</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="brand-mark">✚</span><span>Med<span>Route</span><small>EMERGENCY NETWORK</small></span></a>
+ <div class="side-label">WORKSPACE</div>
+ <nav id="nav">
+  <a class="nav-link active" href="#overview" data-view="overview"><b>▦</b> Overview</a>
+  <a class="nav-link" href="#request" data-view="request"><b>＋</b> Emergency request</a>
+  <a class="nav-link" href="#tracking" data-view="tracking"><b>◎</b> My request tracking</a>
+  <a class="nav-link" href="#dispatch" data-view="dispatch"><b>⇄</b> Dispatch center</a>
+  <a class="nav-link" href="#driver" data-view="driver"><b>⌁</b> Driver panel</a>
+  <a class="nav-link" href="#hospital" data-view="hospital"><b>✚</b> Hospital view</a>
+  <a class="nav-link" href="#fleet" data-view="fleet"><b>▤</b> Ambulance fleet</a>
+ </nav>
+ <div class="sidebar-bottom"><div class="secure-dot"></div><span>Demo environment<br><small>Academic prototype</small></span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">EMERGENCY RESPONSE PLATFORM</div><h1 id="pageTitle">Overview</h1></div>
+ <div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><label class="role-label">VIEW AS</label><select id="role" class="form-select form-select-sm"><option>Caller</option><option>Dispatcher</option><option>Driver</option><option>Hospital</option><option>Admin</option></select><div class="avatar">MW</div></div>
+</header>
+<div class="notice"><strong>Academic demonstration only.</strong> For a real emergency in India, call <b>108</b> or the appropriate official emergency service. Do not enter real patient information.</div>
+<section id="overview" class="view">
+ <div class="welcome"><div><div class="eyebrow light">RESPONSE AT A GLANCE</div><h2>Every second matters.<br><em>Every connection counts.</em></h2><p>Coordinate emergency requests, ambulance dispatch and patient handovers in one place.</p></div><div class="hero-symbol">✚</div></div>
+ <div class="stats-grid">
+  <article class="stat-card"><span class="stat-icon red">＋</span><small>TOTAL REQUESTS</small><strong id="total">0</strong><span class="stat-foot">All recorded cases</span></article>
+  <article class="stat-card"><span class="stat-icon amber">◷</span><small>PENDING REQUESTS</small><strong id="pending">0</strong><span class="stat-foot">Awaiting dispatch</span></article>
+  <article class="stat-card"><span class="stat-icon blue">⌁</span><small>ACTIVE TRIPS</small><strong id="active">0</strong><span class="stat-foot">Currently in progress</span></article>
+  <article class="stat-card"><span class="stat-icon green">✓</span><small>AVAILABLE UNITS</small><strong id="available">0</strong><span class="stat-foot">Ready for assignment</span></article>
+ </div>
+ <div class="section-heading"><div><div class="eyebrow">LIVE OPERATIONS</div><h3>Recent emergency requests</h3></div><button class="btn btn-outline-secondary btn-sm" id="refresh">↻ Refresh data</button></div>
+ <div class="panel table-panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>REQUEST</th><th>PATIENT</th><th>LOCATION</th><th>PRIORITY</th><th>STATUS</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</section>
+<section id="request" class="view hidden">
+ <div class="section-heading"><div><div class="eyebrow">NEW CASE INTAKE</div><h3>Raise an emergency request</h3><p class="muted">Enter the details below to register a demo request.</p></div></div>
+ <div class="panel form-panel"><form id="requestForm" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Patient name *</label><input class="form-control" name="patient" maxlength="80" required placeholder="Enter patient name"></div>
+  <div class="col-md-6"><label class="form-label">Contact number *</label><input class="form-control" name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number"></div>
+  <div class="col-12"><label class="form-label">Pickup location *</label><input class="form-control" name="pickup" maxlength="180" required placeholder="Street, area, landmark"></div>
+  <div class="col-md-6"><label class="form-label">Emergency type *</label><select class="form-select" name="emergency" required><option value="">Select emergency</option><option>Road accident</option><option>Cardiac emergency</option><option>Breathing difficulty</option><option>Pregnancy emergency</option><option>Medical emergency</option><option>Other</option></select></div>
+  <div class="col-md-6"><label class="form-label">Priority *</label><select class="form-select" name="priority" required><option>Critical</option><option>Serious</option><option selected>Normal</option></select></div>
+  <div class="col-12"><label class="form-label">Preferred hospital *</label><select class="form-select" name="hospital" required><option value="">Choose hospital</option><option>Government Medical College Hospital, Vellore</option><option>CMC Vellore</option><option>Apollo KH Hospital, Melvisharam</option><option>Other / To be confirmed</option></select></div>
+  <div class="col-12 form-end"><span class="muted small">* Required fields. Demo information only.</span><button class="btn btn-danger px-4">Submit emergency request →</button></div>
+ </form></div>
+</section>
+<section id="tracking" class="view hidden"><div class="section-heading"><div><div class="eyebrow">REQUEST UPDATES</div><h3>Request tracking & responses</h3><p class="muted">View the latest status and dispatcher message for each demo request.</p></div></div><div id="trackingList" class="cards-list"></div></section>
+<section id="dispatch" class="view hidden"><div class="section-heading"><div><div class="eyebrow">CONTROL ROOM</div><h3>Dispatch center</h3><p class="muted">Review pending cases and allocate available units.</p></div></div><div id="dispatchList" class="cards-list"></div></section>
+<section id="driver" class="view hidden"><div class="section-heading"><div><div class="eyebrow">FIELD OPERATIONS</div><h3>Driver trip panel</h3><p class="muted">Advance an assigned trip through its journey.</p></div></div><div id="driverList" class="cards-list"></div></section>
+<section id="hospital" class="view hidden"><div class="section-heading"><div><div class="eyebrow">RECEIVING FACILITY</div><h3>Incoming patient overview</h3><p class="muted">Review demo cases routed to the selected hospital.</p></div></div><div id="hospitalList" class="cards-list"></div></section>
+<section id="fleet" class="view hidden"><div class="section-heading"><div><div class="eyebrow">VEHICLE OPERATIONS</div><h3>Ambulance fleet</h3><p class="muted">Availability and assigned driver overview.</p></div></div><div id="fleetList" class="cards-list"></div></section>
+<footer>MEDROUTE <span>•</span> Emergency Ambulance Coordination Portal <span>•</span> Academic prototype</footer>
+</main></div>
+<div id="toast" class="toast-msg"></div>
+<script src="app.js"></script>
+</body></html>

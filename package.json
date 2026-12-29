@@ -1,0 +1,9 @@
+{
+  "name": "medroute-fullstack",
+  "version": "1.0.0",
+  "description": "MedRoute Emergency Ambulance Coordination Portal - academic full-stack prototype",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "dependencies": { "better-sqlite3": "^11.8.1", "express": "^4.21.2" },
+  "engines": { "node": ">=18" }
+}
